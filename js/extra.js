@@ -90,6 +90,7 @@ function actExtra(a,b,d,val){
  const R=()=>renderMain(true);
  switch(a){
  case'ctab':ctab=d.v;return R();
+ case'tdayset':tday=+d.v;return R();
  case'dface':S.dial=+d.v;save();return R();
  case'rmphoto':S.photo='';save();toast(t('photo_removed'));return refresh();
  case'glogin':return googleLogin();
@@ -127,3 +128,6 @@ SH.login=()=>({title:t('l_login'),body:
  (S.email?card('<div class="row">'+av(56)+'<div style="min-width:0"><b style="font-weight:500">'+esc(S.name||'')+'</b><div class="hd" style="word-break:break-all">'+esc(S.email)+'</div></div></div><button class="btn dng w" style="margin-top:12px" data-act="glogout">'+t('sign_out')+'</button>',0)
   :card('<b style="font-weight:500">'+t('sign_in_google')+'</b><div class="hd" style="margin:6px 0 12px">'+t('login_why')+'</div><div id="gbtn" style="display:flex;justify-content:center"></div><button class="btn pri w" data-act="glogin" style="margin-top:8px">'+t('sign_in_google')+'</button>',0))
  +card('<div class="hd">'+t('login_note')+'</div>',1)});
+
+/* guide */
+SH.guide=()=>({title:t('l_guide'),body:[1,2,3,4,5,6,7,8,9].map((i,k)=>card('<div class="row" style="align-items:flex-start"><span class="av" style="width:30px;height:30px;font-size:.9rem">'+i+'</span><div><b style="font-weight:500">'+t('gd'+i+'t')+'</b><div class="hd" style="margin-top:4px;font-size:.88rem;color:var(--t)">'+t('gd'+i+'b',{h:CUTOFF})+'</div></div></div>',k)).join('')});

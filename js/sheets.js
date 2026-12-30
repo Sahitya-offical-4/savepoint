@@ -20,7 +20,7 @@ function renderSheet(){
 
 /* drawer */
 function openDrawer(){
- const D=$('#drawer'),L=[['settings','palette',t('l_appearance')],['exam','school',t('l_exam')],['tasks','list-check',t('l_tasks')],['goals','target',t('l_goals')],['login','user-circle',t('l_login')],['invite','user-plus',t('l_invite')],['letter','mail',t('l_letter')],['backup','database',t('l_backup')]];
+ const D=$('#drawer'),L=[['settings','palette',t('l_appearance')],['exam','school',t('l_exam')],['tasks','list-check',t('l_tasks')],['goals','target',t('l_goals')],['guide','book-2',t('l_guide')],['login','user-circle',t('l_login')],['invite','user-plus',t('l_invite')],['letter','mail',t('l_letter')],['backup','database',t('l_backup')]];
  D.innerHTML='<div class="scrim" data-act="dclose"></div><div class="pn"><div class="row" style="padding:0 16px 12px">'+av(52)+'<div><b style="font-weight:500">'+esc(S.name||'')+'</b><div class="hd">'+esc(S.exam.name)+'</div></div></div><div style="padding:0 16px 10px">'+segB([['en','English'],['hi','हिन्दी']],S.lang,'lang')+'</div><div style="padding:0 16px">'+L.map(a=>'<button class="li" data-act="open" data-v="'+a[0]+'"><span class="row">'+ic(a[1])+'<span>'+a[2]+'</span></span>'+ic('chevron-right')+'</button>').join('')+'</div></div>';
  D.classList.add('on')}
 function closeDrawer(){const D=$('#drawer');D.classList.remove('on');D.innerHTML=''}
@@ -152,7 +152,7 @@ async function actMore(a,b,d){
  case'excat':exC=v;exQ=val('exq');return renderSheet();
  case'expick':exT.name=d.n;exT.cat=d.c;$$('#exl .ex').forEach(x=>x.classList.toggle('s',x.dataset.n===d.n));$('#exsel').textContent=d.n;return;
  case'exm':exT.months=Math.max(1,Math.min(24,exT.months+(+d.d)));$('#exmo').textContent=exT.months+' months';$('#exwk').textContent='About '+Math.round(exT.months*30.44/7)+' weeks';return;
- case'exsave':{exT.goal=val('exg').trim();const w=Math.max(1,Math.round(exT.months*30.44/7));const sd=val('exs');if(/^\d{4}-\d{2}-\d{2}$/.test(sd))S.exam.start=sd;S.exam=Object.assign(S.exam,{name:exT.name,cat:exT.cat,goal:exT.goal,months:exT.months,weeks:w});exT=null;sv();toast('Exam saved');sheets=[];render();return renderSheet()}
+ case'exsave':{exT.goal=val('exg').trim();const w=Math.max(1,Math.round(exT.months*30.44/7));const sd=val('exs');if(/^\d{4}-\d{2}-\d{2}$/.test(sd)){S.exam.start=sd;S.startSet=true}S.exam=Object.assign(S.exam,{name:exT.name,cat:exT.cat,goal:exT.goal,months:exT.months,weeks:w});exT=null;sv();toast('Exam saved');sheets=[];render();return renderSheet()}
  case'addtask':{const n=val('nt').trim();if(!n||S.tasks.length>=8)return toast(S.tasks.length>=8?t('max_tasks'):t('type_name'));S.tasks.push({id:'t'+Date.now().toString(36),n:n});sv();return refresh()}
  case'deltask':if(S.tasks.length<=1)return toast(t('keep_one'));S.tasks=S.tasks.filter(x=>x.id!==d.id);return R();
  case'savegoals':S.goals={phone:Math.max(30,+val('gp')||180),steps:Math.max(500,+val('gs')||6000),game:Math.max(1,+val('gg')||10)};sv();toast(t('saved'));return refresh();

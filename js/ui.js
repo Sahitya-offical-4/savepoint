@@ -58,12 +58,23 @@ function timerHtml(){
  else ctl='<div class="row" style="margin-top:10px"><button class="btn w" data-act="'+(run?'tpause':'tresume')+'">'+ic(run?'player-pause':'player-play')+' '+t(run?'pause':'resume')+'</button><button class="btn dng w" data-act="tstop">'+ic('player-stop')+' '+t('stop')+'</button></div>';
  if(idle)ctl='<div class="row" style="justify-content:center;gap:6px;margin-top:10px" role="group" aria-label="'+t('dial_style')+'">'+[0,1,2,3,4].map(i=>'<button class="btn sm" style="min-width:40px;padding:0 8px'+((S.dial|0)===i?';background:var(--ac);color:var(--on)':'')+'" data-act="dface" data-v="'+i+'" aria-label="'+t('dial_style')+' '+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>'+ctl;
  return '<div style="text-align:center"><div class="hd">'+t(idle?'turn_dial':'focus_timer')+'</div><div class="dial" id="dial" '+(idle?'':'style="cursor:default"')+'>'+dialSvg(frac)+'<div class="ctr"><b id="dTm">'+main+'</b><span class="hd" id="dSub">'+sub+'</span></div></div>'+ctl+'</div>'}
+let tday=0;
+function leftTxt(){
+ const n=new Date(),end=new Date(n.getFullYear(),n.getMonth(),n.getDate(),CUTOFF,0,0),ms=end-n;
+ if(ms<=0)return t('day_closed');
+ const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return t('time_left',{h:h,m:m,c:CUTOFF})}
 function todayHtml(){
- const td=today0(),done=S.tasks.filter(x=>isDone(td,x.id)).length,tot=S.tasks.length;
- const dstr=td.toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'short'});
- const rows=S.tasks.map(x=>{const d=isDone(td,x.id);const c='ck'+(d?' d':'')+(popId===x.id?' pop':'');return '<button class="tk" data-act="tick" data-id="'+x.id+'" aria-pressed="'+d+'"><span class="'+c+'">'+(d?ic('check'):'')+'</span><span>'+esc(x.n)+'</span></button>'}).join('');
- return card('<div class="hd">'+dstr+'</div><div class="big" style="font-size:2.4rem;line-height:1.1">'+hide(done)+' / '+tot+'</div>'+bar(tot?done/tot*100:0)+'<div class="hd">'+t('tick_before',{h:CUTOFF})+'</div>'+(td<startD()?'<div class="hd" style="margin-top:6px">'+t('starts_on',{d:fmtD(startD())})+'</div>':''),0)
- +card(timerHtml(),1)
+ const td=today0(),vd=addD(td,tday),done=S.tasks.filter(x=>isDone(vd,x.id)).length,tot=S.tasks.length;
+ const dstr=vd.toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'short'});
+ const strip='<div style="padding:0 14px 10px">'+segB([[-1,t('yesterday')],[0,t('today')],[1,t('tomorrow')]],tday,'tdayset')+'</div>';
+ const rows=S.tasks.map(x=>{
+  if(tday===0){const d=isDone(td,x.id);const c='ck'+(d?' d':'')+(popId===x.id?' pop':'');return '<button class="tk" data-act="tick" data-id="'+x.id+'" aria-pressed="'+d+'"><span class="'+c+'">'+(d?ic('check'):'')+'</span><span>'+esc(x.n)+'</span></button>'}
+  const s=vd<startD()?'future':status(vd,x.id);
+  const box=s==='ok'?'<span class="ck d">'+ic('check')+'</span>':s==='gr'?'<span class="ck d">G</span>':s==='no'?'<span class="ck" style="border-color:var(--no);color:var(--no);display:flex;align-items:center;justify-content:center">✗</span>':'<span class="ck" style="opacity:.4"></span>';
+  return '<div class="tk" style="cursor:default">'+box+'<span>'+esc(x.n)+'</span></div>'}).join('');
+ const note=tday===0?'<div class="hd">'+t('tick_before',{h:CUTOFF})+'</div><div class="hd" style="margin-top:4px;font-weight:500;color:var(--t)">'+ic('hourglass')+' '+leftTxt()+'</div>':tday<0?'<div class="hd">'+t('past_locked')+'</div>':'<div class="hd">'+t('opens_tomorrow')+'</div>';
+ return strip+card('<div class="hd">'+dstr+'</div><div class="big" style="font-size:2.4rem;line-height:1.1">'+(tday>0?'– ':hide(done)+' ')+'/ '+tot+'</div>'+bar(tday>0?0:tot?done/tot*100:0)+note+(vd<startD()?'<div class="hd" style="margin-top:6px">'+t('starts_on',{d:fmtD(startD())})+'</div>':''),0)
+ +(tday===0?card(timerHtml(),1):'')
  +card(rows||'<div class="hd">'+t('no_tasks')+'</div>',2)}
 
 /* WEEK */
@@ -98,7 +109,7 @@ function rewardsHtml(){
 
 /* ME */
 function meHtml(){
- const L=[['calendar','calendar',t('calendar')],['exam','school',t('l_exam')],['tasks','list-check',t('l_tasks')],['goals','target',t('l_goals')],['login','user-circle',t('l_login')],['invite','user-plus',t('l_invite')],['letter','mail',t('l_letter')],['backup','database',t('l_backup')]];
+ const L=[['calendar','calendar',t('calendar')],['exam','school',t('l_exam')],['tasks','list-check',t('l_tasks')],['goals','target',t('l_goals')],['guide','book-2',t('l_guide')],['login','user-circle',t('l_login')],['invite','user-plus',t('l_invite')],['letter','mail',t('l_letter')],['backup','database',t('l_backup')]];
  return card('<div style="text-align:center"><label style="cursor:pointer;display:inline-block;position:relative">'+av(84)+'<span class="ib" style="position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;font-size:1rem">'+ic('camera')+'</span><input type="file" accept="image/*" data-file="photo" style="position:absolute;left:-9999px" aria-label="'+t('add_photo')+'"></label><div style="font-size:1.2rem;font-weight:500;margin-top:8px">'+esc(S.name||'')+'</div><div class="hd">'+esc(S.exam.name)+(S.exam.goal?', '+esc(S.exam.goal):'')+'</div><button class="btn sm" style="margin-top:8px" data-act="open" data-v="profile">'+t('edit_profile')+'</button></div>',0)
  +'<div class="st"><div style="animation-delay:.1s"><b>'+hide(streak())+'</b>'+t('streak')+'</div><div style="animation-delay:.17s"><b>'+hide(bestWeek())+'</b>'+t('best_week')+'</div><div style="animation-delay:.24s"><b>'+hide(totalDays())+'</b>'+t('days_total')+'</div></div>'
  +card(L.map(a=>'<button class="li" data-act="open" data-v="'+a[0]+'"><span class="row">'+ic(a[1])+'<span>'+a[2]+'</span></span>'+ic('chevron-right')+'</button>').join(''),2)}
@@ -139,7 +150,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act,d=b.dataset;
  if(a==='menu')return openDrawer();
- if(a==='tab'){tab=d.v;selW=null;closeAllSheets(true);return render()}
+ if(a==='tab'){tab=d.v;selW=null;tday=0;closeAllSheets(true);return render()}
  if(a==='tick'){
   const td=today0(),k=dk(td);if(new Date().getHours()>=CUTOFF){toast(t('too_late'));return}
   S.done[k]=S.done[k]||{};const was=!!S.done[k][d.id];S.done[k][d.id]=!was;

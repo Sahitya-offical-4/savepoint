@@ -15,7 +15,7 @@ function defaults(){return{v:2,onboarded:false,name:'',photo:'',lang:'en',theme:
  tasks:[{id:'t1',n:'Maths'},{id:'t2',n:'English'},{id:'t3',n:'General Test'},{id:'t4',n:'Computer concepts'}],
  done:{},forgive:{},phone:{},steps:{},gmin:{},focus:{},best:{},goals:{phone:180,steps:6000,game:10},
  letter:'',sealed:false,lock:{on:false,hash:'',after:1,hide:false,cover:true},
- alarms:[],dial:0,email:'',lite:null,code:'',invitedBy:'',friends:[],grace:0}}
+ alarms:[],startSet:false,dial:0,email:'',lite:null,code:'',invitedBy:'',friends:[],grace:0}}
 let S=load();
 function load(){
  const d=defaults();let r=null;
@@ -25,6 +25,7 @@ function load(){
  const s=Object.assign(d,r);
  ['exam','goals','lock','custom'].forEach(k=>{s[k]=Object.assign(defaults()[k],r[k]||{})});
  if(old){s.onboarded=true;s.exam=Object.assign(s.exam,{name:'CUET UG',goal:'BCA',start:'2027-01-04',weeks:19,months:5});s.v=2}
+ if(!s.startSet&&pk(s.exam.start)>today0())s.exam.start=dk(today0());
  s.lock={on:false,hash:'',after:1,hide:false,cover:false};
  if(s.lite==null){const ua=navigator.userAgent||'',m=ua.match(/Android (\d+)/);s.lite=(m&&+m[1]<=10)||((navigator.hardwareConcurrency||8)<=4)||((navigator.deviceMemory||4)<=2)}
  return s}
