@@ -5,14 +5,13 @@
 <link rel="stylesheet" href="css/app.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1F5FBF"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body><div id="bgl"><div class="blob a"></div><div class="blob b"></div></div>
 <div class="app"><header id="hdr"></header><main id="main"></main><nav id="nav"></nav></div>
-<div id="sheet" class="sheet"></div><div id="drawer"></div><div id="toast" role="status"></div><canvas id="cf"></canvas><div id="cover"></div><div id="lock"></div>
-<script src="js/data.js"></script><script src="js/core.js"></script><script src="js/i18n.js"></script><script src="js/ui.js"></script><script src="js/games.js"></script><script src="js/sheets.js"></script>
+<div id="sheet" class="sheet"></div><div id="drawer"></div><div id="toast" role="status"></div><canvas id="cf"></canvas><div id="cover"></div><div id="lock"></div><div id="ring"></div>
+<script src="js/data.js"></script><script src="js/core.js"></script><script src="js/i18n.js"></script><script src="js/ui.js"></script><script src="js/games.js"></script><script src="js/config.js"></script><script src="js/sheets.js"></script><script src="js/extra.js"></script>
 <script>
 (function(){
  document.title=t('app');try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
  render();
  if(!S.onboarded)openSheet('welcome');
- if(S.lock.on&&S.lock.hash)showPin('unlock');
  let ref='';try{ref=new URLSearchParams(location.search).get('ref')||''}catch(e){}
  if(ref&&!S.invitedBy&&S.onboarded)setTimeout(()=>openSheet('invite'),400);
 })();

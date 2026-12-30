@@ -7,8 +7,13 @@ const GAMES={
  stroop:{i:'palette',get n(){return t('g_stroop')}},
  maths:{i:'calculator',get n(){return t('g_maths')}},
  series:{i:'list-numbers',get n(){return t('g_series')}},
- odd:{i:'zoom-question',get n(){return t('g_odd')}}};
-const SOON={map:f=>Array.from({length:12},(_,i)=>t('s'+i)).map(f)};
+ odd:{i:'zoom-question',get n(){return t('g_odd')}},
+ numem:{i:'123',get n(){return t('g_numem')}},
+ tap:{i:'target-arrow',get n(){return t('g_tap')}},
+ pct:{i:'percentage',get n(){return t('g_pct')}},
+ ratio:{i:'scale',get n(){return t('g_ratio')}},
+ word:{i:'abc',get n(){return t('g_word')}}};
+const SOON={map:f=>[1,3,4,5,9,10,11].map(i=>t('s'+i)).map(f)};
 const rnd=n=>Math.floor(Math.random()*n);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 let GT=[],G0=0;
@@ -106,4 +111,51 @@ odd(el){
   const i=order[q],L=(S.lang==='hi'?HI:SETS)[i],ans=L[3];
   frame(el,(q+1)+' / 6 · '+t('odd_hint'),'<div class="two" style="margin:0">'+shuf(L).map(x=>'<button class="btn" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>');
   $$('[data-v]',el).forEach(b=>b.onclick=()=>{if(b.dataset.v===ans){ok++;playTick()}q++;nq()})};
+ nq()},
+numem(el){
+ let n=3,lvl=0;
+ const nxt=()=>{
+  const num=Array.from({length:n},(_,i)=>i?rnd(10):1+rnd(9)).join('');
+  frame(el,t('level')+' '+(lvl+1)+' · '+t('remember'),'<div style="text-align:center;font-size:2.4rem;font-weight:500;letter-spacing:.15em;margin:14px 0">'+num+'</div>');
+  later(()=>{
+   frame(el,t('level')+' '+(lvl+1)+' · '+t('type_it'),'<input type="text" inputmode="numeric" id="nm" maxlength="'+n+'" aria-label="'+t('type_it')+'" style="text-align:center;font-size:1.4rem"><button class="btn pri w" style="margin-top:10px" id="nok">'+t('check')+'</button>');
+   const inp=$('#nm');inp.focus();
+   $('#nok').onclick=()=>{if(inp.value.trim()===num){lvl++;n++;playTick();nxt()}else gEnd(el,t('reached',{n:lvl}))}},900+n*450)};
+ nxt()},
+tap(el){
+ let k=0;const N=15,t0=Date.now();
+ frame(el,'1 / '+N,'<div id="ta" style="position:relative;height:300px;border:1px solid var(--gb);border-radius:14px;overflow:hidden;touch-action:manipulation"></div>');
+ const ta=$('#ta');
+ const put=()=>{ta.innerHTML='';const b=document.createElement('button');const S2=52;
+  b.setAttribute('aria-label',t('target'));b.style.cssText='position:absolute;width:'+S2+'px;height:'+S2+'px;border-radius:50%;border:4px solid var(--ac);background:var(--btn);left:'+rnd(ta.clientWidth-S2)+'px;top:'+rnd(ta.clientHeight-S2)+'px';
+  b.onclick=()=>{k++;playTick();if(k>=N)gEnd(el,t('avg_ms',{n:Math.round((Date.now()-t0)/N)}));else{gtop((k+1)+' / '+N);put()}};ta.appendChild(b)};
+ put()},
+pct(el){
+ const P=[5,10,15,20,25,30,40,50,60,75];let q=0,ok=0;
+ const nq=()=>{
+  if(q>=10)return gEnd(el,t('score_of',{a:ok,b:10}));
+  const p=P[rnd(P.length)],N=20*(1+rnd(25)),R=p*N/100;
+  quizQ(el,(q+1)+' / 10',p+'% '+t('of')+' '+N+' = ?',R,[R+1+rnd(4),R-1-rnd(4),R*2,R+10].filter(x=>x>0),good=>{if(good)ok++;q++;nq()})};
+ nq()},
+ratio(el){
+ let q=0,ok=0;
+ const nq=()=>{
+  if(q>=10)return gEnd(el,t('score_of',{a:ok,b:10}));
+  const a=1+rnd(5),b=a+1+rnd(5),k=2+rnd(9);let txt,R;
+  if(rnd(2)){txt=t('ratio_q1',{a:a,b:b,x:a*k});R=b*k}else{txt=t('ratio_q2',{n:(a+b)*k,a:a,b:b});R=b*k}
+  quizQ(el,(q+1)+' / 10',txt,R,[R+k,R-k,R+1,R*2].filter(x=>x>0),good=>{if(good)ok++;q++;nq()})};
+ nq()},
+word(el){
+ const W=['KEYBOARD','MONITOR','MEMORY','PROGRAM','NETWORK','INTERNET','PRINTER','SOFTWARE','HARDWARE','DATABASE','BROWSER','PROCESSOR','COMPUTER','SCREEN','SERVER','FOLDER'];
+ const order=shuf(W).slice(0,8);let q=0,ok=0;
+ const nq=()=>{
+  if(q>=8)return gEnd(el,t('score_of',{a:ok,b:8}));
+  const w=order[q];let sc=w;for(let i=0;i<9&&sc===w;i++)sc=shuf(w.split('')).join('');
+  const opts=shuf([w].concat(shuf(W.filter(x=>x!==w&&x.length===w.length||x!==w)).slice(0,3)));
+  quizQ(el,(q+1)+' / 8 · '+t('unscramble'),sc,w,opts.filter(x=>x!==w),good=>{if(good)ok++;q++;nq()},true)};
  nq()}};
+function quizQ(el,top,q,R,wrong,cb,isTxt){
+ const seen={};seen[R]=1;const o=[R];wrong.forEach(x=>{if(!seen[x]){seen[x]=1;o.push(x)}});
+ let z=1;while(o.length<4){const x=isTxt?'—'+z:R+10+z;z++;if(!seen[x]){seen[x]=1;o.push(x)}}
+ frame(el,top,'<div style="text-align:center;font-size:'+(isTxt?'1.8rem':'1.5rem')+';font-weight:500;margin:8px 0 16px;letter-spacing:'+(isTxt?'.2em':'0')+'">'+esc(q)+'</div><div class="two" style="margin:0">'+shuf(o.slice(0,4)).map(x=>'<button class="btn" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>');
+ $$('[data-v]',el).forEach(b=>b.onclick=()=>{const good=b.dataset.v===String(R);if(good)playTick();cb(good)})}

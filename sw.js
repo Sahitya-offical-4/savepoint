@@ -1,4 +1,4 @@
-const C='savepoint-v2',F=['./','index.html','css/app.css','js/data.js','js/core.js','js/i18n.js','js/ui.js','js/games.js','js/sheets.js','manifest.json','icon-192.png','icon-512.png'];
+const C='savepoint-v3',F=['./','index.html','css/app.css','js/data.js','js/core.js','js/i18n.js','js/ui.js','js/games.js','js/config.js','js/extra.js','js/sheets.js','js/extra.js','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
