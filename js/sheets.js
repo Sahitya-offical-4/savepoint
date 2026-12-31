@@ -153,7 +153,7 @@ async function actMore(a,b,d){
  case'expick':exT.name=d.n;exT.cat=d.c;$$('#exl .ex').forEach(x=>x.classList.toggle('s',x.dataset.n===d.n));$('#exsel').textContent=d.n;return;
  case'exm':exT.months=Math.max(1,Math.min(24,exT.months+(+d.d)));$('#exmo').textContent=exT.months+' months';$('#exwk').textContent='About '+Math.round(exT.months*30.44/7)+' weeks';return;
  case'exsave':{exT.goal=val('exg').trim();const w=Math.max(1,Math.round(exT.months*30.44/7));const sd=val('exs');if(/^\d{4}-\d{2}-\d{2}$/.test(sd)){S.exam.start=sd;S.startSet=true}S.exam=Object.assign(S.exam,{name:exT.name,cat:exT.cat,goal:exT.goal,months:exT.months,weeks:w});exT=null;sv();toast('Exam saved');sheets=[];render();return renderSheet()}
- case'addtask':{const n=val('nt').trim();if(!n||S.tasks.length>=8)return toast(S.tasks.length>=8?t('max_tasks'):t('type_name'));S.tasks.push({id:'t'+Date.now().toString(36),n:n});sv();return refresh()}
+ case'addtask':{const n=val('nt').trim();if(!n||S.tasks.length>=20)return toast(S.tasks.length>=20?t('max_tasks'):t('type_name'));S.tasks.push({id:'t'+Date.now().toString(36),n:n});sv();return refresh()}
  case'deltask':if(S.tasks.length<=1)return toast(t('keep_one'));S.tasks=S.tasks.filter(x=>x.id!==d.id);return R();
  case'savegoals':S.goals={phone:Math.max(30,+val('gp')||180),steps:Math.max(500,+val('gs')||6000),game:Math.max(1,+val('gg')||10)};sv();toast(t('saved'));return refresh();
  case'saveentry':{const n=Math.max(0,Math.round(+val('ev')||0));S[d.k][dk(today0())]=n;sv();toast(t('saved'));return closeSheet(),refresh()}

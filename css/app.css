@@ -176,7 +176,7 @@ textarea{resize:none}
 .lite .blob{animation:none}
 .lite .gl,.lite .scr,.lite .fl i,.lite nav button.on,.lite .sh{animation:none!important}
 .lite .cert,.lite .cert .pp{animation:none}
-#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow:auto;background:radial-gradient(circle at 50% 35%,#5A2348,#1D1430 70%);color:#FFF7E6;transition:opacity .4s}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow:auto;background:radial-gradient(circle at 0 18%,var(--b1) 0 120px,transparent 121px),radial-gradient(circle at 100% 82%,var(--b2) 0 100px,transparent 101px),var(--bg);color:var(--t);transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .sf{width:130px;flex:none;filter:drop-shadow(0 0 26px #FF7A1F);animation:lit .7s cubic-bezier(.2,1.5,.4,1) both}
 .sf path{transform-origin:50% 100%;animation:burn .55s ease-in-out infinite alternate}
@@ -188,10 +188,10 @@ textarea{resize:none}
 @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.4)}}
 #splash .nx{min-height:130px;max-width:300px}
 #splash .nx p{margin:0 0 18px;font-size:1.1rem}
-#splash button{min-height:48px;padding:0 34px;border:0;border-radius:26px;background:#FFB02E;color:#1D1430;font-weight:500;font-size:1.05rem}
+#splash button{min-height:48px;padding:0 34px;border:0;border-radius:26px;background:var(--ac);color:var(--on);font-weight:500;font-size:1.05rem}
 #splash .kids{width:min(300px,90%);flex:none}
 .kid{animation:bob 1.8s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-6px)}}
-.wave{transform-origin:24px 108px;animation:wv .6s ease-in-out infinite alternate}
+.wave{transform-origin:-82px 110px;animation:wv .6s ease-in-out infinite alternate}
 @keyframes wv{to{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
