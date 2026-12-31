@@ -8,7 +8,7 @@ function face(i){
  if(st===0||st===3)[[100,46,12],[157,106,3],[100,164,6],[43,106,9]].forEach(p=>k+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" font-size="17" fill="'+ink+'">'+p[2]+'</text>');
  if(st>=2)[66,134].forEach(x=>k+='<circle cx="'+x+'" cy="106" r="18" fill="none" stroke="'+a+'"/><path d="M'+x+' 106l9-9" stroke="'+ink+'" stroke-width="2"/>');
  const hand=(id,len,w,c)=>'<path id="'+id+'" d="M'+(100-w)+' 110L100 '+(100-len)+'L'+(100+w)+' 110Z" fill="'+c+'"/>';
- return k+hand('hh',46,5,ink)+hand('hm',68,3.5,ink)+'<circle cx="100" cy="100" r="5" fill="'+a+'"/>'}
+ return k+hand('hh',46,5,ink)+hand('hm',68,3.5,ink)+hand('hs',76,1.2,a)+'<circle cx="100" cy="100" r="5" fill="'+a+'"/>'}
 const btn=(p,v,on,h,x)=>'<button class="btn" data-p="'+p+'" data-v="'+v+'" style="'+(on?'border-width:3px;':'')+(x||'')+'">'+h+'</button>';
 const grid=h=>'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px">'+h+'</div>';
 const oc=clockHtml;
@@ -41,5 +41,10 @@ todayHtml=function(){return od()+'<div style="padding:0 14px 12px"><button class
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p,v=+b.dataset.v;
  if(p==='h24')S.h24=!!v;else S[p]=v;if(p==='tune')play(v);save();renderMain(true)});
 document.addEventListener('change',e=>{if(e.target.id!=='wpf'||!e.target.files[0])return;const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.tphoto=c.toDataURL('image/jpeg',.75);S.wp=6;save();renderMain(true)};im.src=URL.createObjectURL(e.target.files[0])});
+const om=meHtml; let sure=0;
+meHtml=function(){return om()+'<div style="padding:0 14px 14px"><button class="btn w" data-out="1">'+tx('Log out','लॉग आउट')+'</button></div>'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-out]');if(!b)return;
+ if(Date.now()-sure>4000){sure=Date.now();b.textContent=tx('Tap again to log out','लॉग आउट के लिए फिर दबाएँ');return}
+ S.email='';save();try{google.accounts.id.disableAutoSelect()}catch(x){}try{localStorage.removeItem('sp-welcomed2')}catch(x){}location.reload()});
 render(true);
 })();
