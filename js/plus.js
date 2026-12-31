@@ -41,6 +41,5 @@ todayHtml=function(){return od()+'<div style="padding:0 14px 12px"><button class
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p,v=+b.dataset.v;
  if(p==='h24')S.h24=!!v;else S[p]=v;if(p==='tune')play(v);save();renderMain(true)});
 document.addEventListener('change',e=>{if(e.target.id!=='wpf'||!e.target.files[0])return;const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.tphoto=c.toDataURL('image/jpeg',.75);S.wp=6;save();renderMain(true)};im.src=URL.createObjectURL(e.target.files[0])});
-setInterval(()=>{const d=document.getElementById('dtm');if(d&&!S.h24){const n=new Date();d.textContent=(n.getHours()%12||12)+':'+pad(n.getMinutes())+':'+pad(n.getSeconds())+(n.getHours()<12?' AM':' PM')}},100);
 render(true);
 })();

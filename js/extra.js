@@ -41,7 +41,7 @@ setInterval(()=>{
   if(ctab==='clock'){const h=n.getHours(),m=n.getMinutes();
    const set=(id,a)=>{const e=$('#'+id);if(e)e.setAttribute('transform','rotate('+a+' 100 100)')};
    set('hh',(h%12+m/60)*30);set('hm',(m+s/60)*6);set('hs',s*6);
-   const d=$('#dtm');if(d)d.textContent=pad(h)+':'+pad(m)+':'+pad(s)}
+   const d=$('#dtm');if(d)d.textContent=(S.h24?pad(h):h%12||12)+':'+pad(m)+':'+pad(s)+(S.h24?'':h<12?' AM':' PM')}
   if(ctab==='sw'){const e=$('#swt');if(e)e.textContent=fmtSW(swNow())}}
  if(s!==lastSec){lastSec=s;alarmChk(n)}},100);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)alarmChk(new Date())});
