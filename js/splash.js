@@ -14,7 +14,9 @@
  document.body.appendChild(el);
  const nx=el.querySelector('.nx');
  const done=()=>{el.classList.add('out');setTimeout(()=>el.remove(),400)};
+ let old=false;try{old=!!localStorage.getItem('sp-welcomed2')}catch(e){}
  setTimeout(()=>{
+  if(old)return done();
   nx.innerHTML='<p>'+Q[new Date().getDate()%Q.length]+'</p><button>'+(hi?'शुरू करें':'Get started')+'</button>';
   nx.querySelector('button').onclick=()=>{
    let seen=false;try{seen=!!localStorage.getItem('sp-welcomed2')}catch(e){}
