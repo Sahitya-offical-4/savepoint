@@ -8,14 +8,14 @@ function face(i){
  if(st===0||st===3)[[100,46,12],[157,106,3],[100,164,6],[43,106,9]].forEach(p=>k+='<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" font-size="17" fill="'+ink+'">'+p[2]+'</text>');
  if(st>=2)[66,134].forEach(x=>k+='<circle cx="'+x+'" cy="106" r="18" fill="none" stroke="'+a+'"/><path d="M'+x+' 106l9-9" stroke="'+ink+'" stroke-width="2"/>');
  const hand=(id,len,w,c)=>'<path id="'+id+'" d="M'+(100-w)+' 110L100 '+(100-len)+'L'+(100+w)+' 110Z" fill="'+c+'"/>';
- return k+hand('hh',46,5,ink)+hand('hm',68,3.5,ink)+hand('hs',76,1.2,a)+'<circle cx="100" cy="100" r="5" fill="'+a+'"/>'}
+ return k+hand('hh',46,5,ink)+hand('hm',68,3.5,ink)+'<circle cx="100" cy="100" r="5" fill="'+a+'"/>'}
 const btn=(p,v,on,h,x)=>'<button class="btn" data-p="'+p+'" data-v="'+v+'" style="'+(on?'border-width:3px;':'')+(x||'')+'">'+h+'</button>';
 const grid=h=>'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px">'+h+'</div>';
 const oc=clockHtml;
 clockHtml=function(){
  let h=oc();
  if(ctab==='clock'){
-  h=h.replace(/<svg class="ana"[\s\S]*?<\/svg>/,'<svg class="ana" viewBox="0 0 200 200">'+face(S.face|0)+'</svg>');
+  h=h.replace(/<svg class="ana"[\s\S]*?<\/svg>/,'<svg class="ana" viewBox="0 0 200 200">'+face(S.face|0)+'</svg>').replace(/(id="dtm"[^>]*>)[^<]*/,(m,t)=>t.slice(0,-1)+' style="font-size:3rem;font-weight:500;font-variant-numeric:tabular-nums">'+timeTxt(new Date()));
   let g='';for(let i=0;i<20;i++)g+=btn('face',i,(S.face|0)===i,'<svg viewBox="0 0 200 200" width="100%">'+face(i).replace(/ id="h."/g,'')+'</svg>','padding:4px');
   h+=card(tx('Clock format','घड़ी का फ़ॉर्मेट')+'<div class="row" style="margin-top:8px">'+btn('h24',0,!S.h24,'12 '+tx('hour','घंटे'))+btn('h24',1,S.h24,'24 '+tx('hour','घंटे'))+'</div>',1)+card(tx('Watch face','घड़ी का डिज़ाइन')+grid(g),2)}
  if(ctab==='alarm')h+=card(tx('Alarm ringtone','अलार्म धुन')+TUNES.map((t,i)=>btn('tune',i,(S.tune|0)===i,'▶ '+t[0],'width:100%;margin-top:8px')).join(''),3);

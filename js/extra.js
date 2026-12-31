@@ -3,6 +3,7 @@ const MONTHS={en:['January','February','March','April','May','June','July','Augu
 let ctab='clock',calY=null,calM=null,calSel=null,ADAYS=[],ALT='',ALL='',RING=null,lastFire='',lastSec=-1;
 const SW={run:false,t0:0,acc:0,laps:[]};
 const L2=()=>S.lang==='hi'?'hi':'en';
+const timeTxt=n=>{const h=n.getHours();return S.h24?pad(h)+':'+pad(n.getMinutes()):(h%12||12)+':'+pad(n.getMinutes())+' <small style="font-size:.45em">'+(h<12?'AM':'PM')+'</small>'};
 const fmt12=h=>{const a=h.split(':'),n=+a[0];return S.h24?h:(n%12||12)+':'+a[1]+' '+(n<12?'AM':'PM')};
 const swNow=()=>SW.acc+(SW.run?Date.now()-SW.t0:0);
 const fmtSW=ms=>{const c=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000)%60,h=Math.floor(ms/3600000);return(h?h+':'+pad(m):pad(m))+':'+pad(s)+'.'+pad(c)};
@@ -41,7 +42,7 @@ setInterval(()=>{
   if(ctab==='clock'){const h=n.getHours(),m=n.getMinutes();
    const set=(id,a)=>{const e=$('#'+id);if(e)e.setAttribute('transform','rotate('+a+' 100 100)')};
    set('hh',(h%12+m/60)*30);set('hm',(m+s/60)*6);set('hs',s*6);
-   const d=$('#dtm');if(d)d.textContent=(S.h24?pad(h):h%12||12)+':'+pad(m)+':'+pad(s)+(S.h24?'':h<12?' AM':' PM')}
+   const d=$('#dtm');if(d){const v=timeTxt(n);if(d.innerHTML!==v)d.innerHTML=v}}
   if(ctab==='sw'){const e=$('#swt');if(e)e.textContent=fmtSW(swNow())}}
  if(s!==lastSec){lastSec=s;alarmChk(n)}},100);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)alarmChk(new Date())});
